@@ -27,14 +27,18 @@ const baseOptions = {
     },
 };
 
-const incomeCanvas = document.getElementById('incomeChart');
-if (incomeCanvas) {
-    new Chart(incomeCanvas, {
+function renderPie(canvasId, data) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) {
+        return;
+    }
+
+    new Chart(canvas, {
         type: 'pie',
         data: {
             labels: labels,
             datasets: [{
-                data: [25, 35, 15, 15, 10],
+                data: data,
                 backgroundColor: colors,
             }],
         },
@@ -42,17 +46,5 @@ if (incomeCanvas) {
     });
 }
 
-const expenseCanvas = document.getElementById('expenseChart');
-if (expenseCanvas) {
-    new Chart(expenseCanvas, {
-        type: 'pie',
-        data: {
-            labels: labels,
-            datasets: [{
-                data: [10, 15, 30, 25, 20],
-                backgroundColor: colors,
-            }],
-        },
-        options: baseOptions,
-    });
-}
+renderPie('incomeChart', [25, 35, 15, 15, 10]);
+renderPie('expenseChart', [10, 15, 30, 25, 20]);

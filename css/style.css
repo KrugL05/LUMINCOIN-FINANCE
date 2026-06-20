@@ -112,10 +112,6 @@ body {
     flex-shrink: 0;
 }
 
-.page-title {
-    color: #0d2c54;
-}
-
 .charts {
     gap: 30px;
 }
