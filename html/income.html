@@ -16,11 +16,21 @@
     <link href="../css/style.css" rel="stylesheet">
 </head>
 <body class="bg-white">
+    <nav class="navbar bg-white border-bottom d-lg-none sticky-top">
+        <div class="container-fluid">
+            <img src="../images/Logo.jpg" alt="Lumincoin Finance" class="img-fluid sidebar-logo">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
     <div class="d-flex min-vh-100">
 
-        <aside class="sidebar d-flex flex-column border-end">
-            <div class="sidebar-header d-flex align-items-center p-4 border-bottom justify-content-center">
+        <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column border-end" id="sidebar" tabindex="-1">
+            <div class="sidebar-header d-flex align-items-center p-4 border-bottom justify-content-between justify-content-lg-center">
                 <img src="../images/Logo.jpg" alt="Lumincoin Finance" class="img-fluid sidebar-logo">
+                <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Закрыть"></button>
             </div>
 
             <nav class="sidebar-nav flex-grow-1">

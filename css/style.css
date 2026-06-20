@@ -31,7 +31,14 @@ body {
 }
 
 .main-content {
-    padding-top: 100px;
+    min-width: 0;
+    padding-top: 24px;
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        padding-top: 100px;
+    }
 }
 
 .chart-title {
@@ -94,6 +101,11 @@ body {
     max-width: 98px;
 }
 
+.navbar .sidebar-logo {
+    max-height: 32px;
+    width: auto;
+}
+
 .user-avatar {
     width: 36px;
     height: 36px;
@@ -110,6 +122,8 @@ body {
 
 .chart-block {
     width: 437px;
+    max-width: 100%;
+    min-width: 0;
     height: 467px;
 }
 
@@ -117,6 +131,16 @@ body {
     width: 100%;
     height: 390px;
     margin: 0 auto;
+}
+
+@media (max-width: 575.98px) {
+    .chart-block {
+        height: auto;
+    }
+
+    .chart-canvas-wrap {
+        height: 300px;
+    }
 }
 
 .chart-divider {
@@ -137,6 +161,7 @@ body {
 
 .category-card {
     width: 360px;
+    max-width: 100%;
     min-height: 120px;
 }
 

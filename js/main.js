@@ -16,11 +16,11 @@ const baseOptions = {
         legend: {
             position: 'top',
             labels: {
-                boxWidth: 35,
+                boxWidth: 20,
                 boxHeight: 10,
-                padding: 12,
+                padding: 8,
                 font: {
-                    size: 12,
+                    size: 11,
                 },
             },
         },
