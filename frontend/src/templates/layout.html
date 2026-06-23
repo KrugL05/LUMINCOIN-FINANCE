@@ -1,0 +1,67 @@
+<nav class="navbar bg-white border-bottom d-lg-none sticky-top">
+    <div class="container-fluid">
+        <img src="/images/Logo.jpg" alt="Lumincoin Finance" class="img-fluid sidebar-logo">
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Меню">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+</nav>
+
+<div class="d-flex min-vh-100">
+
+    <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column border-end" id="sidebar" tabindex="-1">
+        <div class="sidebar-header d-flex align-items-center p-4 border-bottom justify-content-between justify-content-lg-center">
+            <img src="/images/Logo.jpg" alt="Lumincoin Finance" class="img-fluid sidebar-logo">
+            <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Закрыть"></button>
+        </div>
+
+        <nav class="sidebar-nav flex-grow-1">
+            <ul class="nav nav-pills flex-column gap-1">
+                <li class="nav-item">
+                    <a href="/" class="nav-link d-flex align-items-center gap-2 p-2">
+                        <i class="bi bi-house"></i> Главная
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/operations" class="nav-link d-flex align-items-center gap-2 p-2">
+                        <i class="bi bi-cash-stack"></i> Доходы &amp; Расходы
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#categoriesMenu" class="nav-link p-2 categories-toggle d-flex align-items-center justify-content-between"
+                       data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="categoriesMenu">
+                        <span>Категории</span>
+                        <i class="bi bi-chevron-down toggle-icon"></i>
+                    </a>
+                    <ul class="collapse list-unstyled" id="categoriesMenu">
+                        <li class="nav-item">
+                            <a href="/income" class="nav-link sub-link p-2">Доходы</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/expenses" class="nav-link sub-link p-2">Расходы</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="p-3">
+            <span class="text-dark">Баланс:</span>
+            <span class="text-primary fw-medium">500$</span>
+        </div>
+
+        <div class="p-3 border-top dropdown">
+            <a class="d-flex align-items-center gap-2 text-decoration-none text-dark dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center user-avatar">
+                    <i class="bi bi-person text-secondary"></i>
+                </span>
+                <span class="text-dark" id="userName">Roman Chernov</span>
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#" id="logoutBtn">Выйти</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="flex-grow-1 px-4 px-md-5 main-content" id="content-layout"></main>
+</div>

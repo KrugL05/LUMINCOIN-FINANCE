@@ -1,0 +1,30 @@
+<h1 class="fw-bold mb-4 text-primary-emphasis">Главная</h1>
+
+<div class="filters d-flex flex-wrap align-items-center mb-5">
+    <button type="button" class="btn btn-secondary">Сегодня</button>
+    <button type="button" class="btn btn-outline-secondary">Неделя</button>
+    <button type="button" class="btn btn-outline-secondary">Месяц</button>
+    <button type="button" class="btn btn-outline-secondary">Год</button>
+    <button type="button" class="btn btn-outline-secondary">Все</button>
+    <button type="button" class="btn btn-outline-secondary">Интервал</button>
+    <span class="text-dark">с</span>
+    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
+    <span class="text-dark">по</span>
+    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
+</div>
+
+<div class="d-flex d-xl-inline-flex flex-wrap charts">
+    <div class="chart-block text-center">
+        <h2 class="h4 fw-bold chart-title mb-4">Доходы</h2>
+        <div class="chart-canvas-wrap">
+            <canvas id="incomeChart"></canvas>
+        </div>
+    </div>
+    <div class="chart-divider d-none d-xl-block"></div>
+    <div class="chart-block text-center">
+        <h2 class="h4 fw-bold chart-title mb-4">Расходы</h2>
+        <div class="chart-canvas-wrap">
+            <canvas id="expenseChart"></canvas>
+        </div>
+    </div>
+</div>

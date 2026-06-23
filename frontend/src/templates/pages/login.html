@@ -1,0 +1,42 @@
+<main class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="login-form">
+            <div class="text-center mb-4">
+                <img src="/images/Logo.jpg" alt="Lumincoin Finance" class="img-fluid mb-3 logo-img">
+            </div>
+
+            <h1 class="text-center mb-4">Вход</h1>
+
+            <form id="loginForm" novalidate>
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-envelope-open"></i>
+                    </span>
+                    <input type="email" class="form-control" id="email" placeholder="Электронная почта">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" class="form-control" id="password" placeholder="Пароль">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="remember">
+                    <label class="form-check-label" for="remember">Запомнить меня</label>
+                </div>
+
+                <div id="commonError" class="alert alert-danger d-none p-2"></div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Войти</button>
+
+                <p class="text-muted small mb-0">
+                    Ещё нет аккаунта? <a href="/signup" class="text-decoration-underline">Пройдите регистрацию</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>
