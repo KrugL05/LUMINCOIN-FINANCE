@@ -1,16 +1,33 @@
 <h1 class="fw-bold mb-4 text-primary-emphasis">Редактирование дохода/расхода</h1>
 
-<form>
-    <select class="form-select category-input mb-3">
-        <option value="income" selected>Доход</option>
-        <option value="expense">Расход</option>
-    </select>
-    <select class="form-select category-input mb-3">
-        <option selected>Зарплата</option>
-    </select>
-    <input type="text" class="form-control category-input mb-3" value="500$">
-    <input type="text" class="form-control category-input mb-3" value="11.09.2022">
-    <input type="text" class="form-control category-input mb-4" placeholder="Комментарий...">
+<form id="operationForm" novalidate>
+    <div class="category-input mb-3">
+        <select class="form-select" id="operationType" disabled>
+            <option value="" selected disabled>Тип...</option>
+            <option value="income">Доход</option>
+            <option value="expense">Расход</option>
+        </select>
+        <div class="invalid-feedback">Выберите тип</div>
+    </div>
+    <div class="category-input mb-3">
+        <select class="form-select" id="operationCategory">
+            <option value="" selected disabled>Категория...</option>
+        </select>
+        <div class="invalid-feedback">Выберите категорию</div>
+    </div>
+    <div class="category-input mb-3">
+        <input type="number" class="form-control" id="operationAmount" placeholder="Сумма в $...">
+        <div class="invalid-feedback">Введите сумму</div>
+    </div>
+    <div class="category-input mb-3">
+        <input type="date" class="form-control" id="operationDate" placeholder="Дата...">
+        <div class="invalid-feedback">Выберите дату</div>
+    </div>
+    <div class="category-input mb-4">
+        <input type="text" class="form-control" id="operationComment" placeholder="Комментарий...">
+        <div class="invalid-feedback">Введите комментарий</div>
+    </div>
+    <div class="alert alert-danger d-none category-input" id="operationError"></div>
     <div class="d-flex gap-2">
         <button type="submit" class="btn btn-success">Сохранить</button>
         <a href="/operations" class="btn btn-danger">Отмена</a>

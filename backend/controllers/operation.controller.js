@@ -86,7 +86,7 @@ class OperationController {
                 .json({error: true, message: "Not found"});
         }
 
-        const params = {amount, date, comment, user_id: req.body.user.id};
+        const params = {amount: parseFloat(amount), date, comment, user_id: req.body.user.id};
         if (type === 'expense') {
             params.type = 'expense';
             params.category_expense_id = category_id;

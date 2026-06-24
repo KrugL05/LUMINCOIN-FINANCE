@@ -1,96 +1,6 @@
 <h1 class="fw-bold mb-4 text-primary-emphasis">Расходы</h1>
 
-<div class="d-flex flex-wrap gap-4">
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Еда</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Жильё</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Здоровье</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Кафе</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Авто</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Одежда</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Развлечения</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Счета</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="category-card card">
-        <div class="card-body">
-            <h2 class="h4 fw-bold text-primary-emphasis mb-3">Спорт</h2>
-            <div class="d-flex gap-2">
-                <a href="/expenses/edit" class="btn btn-primary">Редактировать</a>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal">Удалить</button>
-            </div>
-        </div>
-    </div>
-
+<div class="d-flex flex-wrap gap-4" id="categoriesContainer">
     <a href="/expenses/create" class="category-card category-card-add card text-decoration-none d-flex align-items-center justify-content-center">
         <i class="bi bi-plus fs-1 text-secondary"></i>
     </a>
@@ -101,10 +11,11 @@
         <div class="modal-content">
             <div class="modal-body text-center p-4">
                 <p class="fw-medium text-primary-emphasis mb-4">
-                    Вы действительно хотите удалить категорию?
+                    Вы действительно хотите удалить категорию?<br>
+                    Связанные расходы останутся без категории.
                 </p>
                 <div class="d-flex justify-content-center gap-3">
-                    <button type="button" class="btn btn-success">Да, удалить</button>
+                    <button type="button" class="btn btn-success" id="confirmDeleteCategory">Да, удалить</button>
                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Не удалять</button>
                 </div>
             </div>

@@ -1,16 +1,18 @@
 <h1 class="fw-bold mb-4 text-primary-emphasis">Главная</h1>
 
 <div class="filters d-flex flex-wrap align-items-center mb-5">
-    <button type="button" class="btn btn-secondary">Сегодня</button>
-    <button type="button" class="btn btn-outline-secondary">Неделя</button>
-    <button type="button" class="btn btn-outline-secondary">Месяц</button>
-    <button type="button" class="btn btn-outline-secondary">Год</button>
-    <button type="button" class="btn btn-outline-secondary">Все</button>
-    <button type="button" class="btn btn-outline-secondary">Интервал</button>
-    <span class="text-dark">с</span>
-    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
-    <span class="text-dark">по</span>
-    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
+    <button type="button" class="btn btn-secondary filter-period" data-period="today">Сегодня</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="week">Неделя</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="month">Месяц</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="year">Год</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="all">Все</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="interval">Интервал</button>
+    <div class="filter-interval d-none d-flex flex-wrap align-items-center gap-2">
+        <span class="text-dark">с</span>
+        <input type="date" class="form-control w-auto" id="dateFrom">
+        <span class="text-dark">по</span>
+        <input type="date" class="form-control w-auto" id="dateTo">
+    </div>
 </div>
 
 <div class="d-flex d-xl-inline-flex flex-wrap charts">
