@@ -1,0 +1,85 @@
+<h1 class="fw-bold mb-4 text-primary-emphasis">Доходы и расходы</h1>
+
+<div class="d-flex gap-3 mb-4">
+    <a href="/operations/create" class="btn btn-success">Создать доход</a>
+    <a href="/operations/create" class="btn btn-danger">Создать расход</a>
+</div>
+
+<div class="filters d-flex flex-wrap align-items-center mb-4">
+    <button type="button" class="btn btn-secondary">Сегодня</button>
+    <button type="button" class="btn btn-outline-secondary">Неделя</button>
+    <button type="button" class="btn btn-outline-secondary">Месяц</button>
+    <button type="button" class="btn btn-outline-secondary">Год</button>
+    <button type="button" class="btn btn-outline-secondary">Все</button>
+    <button type="button" class="btn btn-outline-secondary">Интервал</button>
+    <span class="text-dark">с</span>
+    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
+    <span class="text-dark">по</span>
+    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
+</div>
+
+<div class="table-responsive">
+<table class="table align-middle text-center">
+    <thead>
+        <tr class="text-primary-emphasis">
+            <th scope="col">№ операции</th>
+            <th scope="col">Тип</th>
+            <th scope="col">Категория</th>
+            <th scope="col">Сумма</th>
+            <th scope="col">Дата</th>
+            <th scope="col">Комментарий</th>
+            <th scope="col"></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="fw-bold">1</td>
+            <td class="text-success">доход</td>
+            <td>зарплата</td>
+            <td>500$</td>
+            <td>11.09.2022</td>
+            <td></td>
+            <td class="text-end text-nowrap">
+                <button type="button" class="btn btn-link p-0 text-dark text-decoration-none me-3" data-bs-toggle="modal" data-bs-target="#deleteOperationModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+                <a href="/operations/edit" class="btn btn-link p-0 text-dark text-decoration-none">
+                    <i class="bi bi-pencil"></i>
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td class="fw-bold">2</td>
+            <td class="text-danger">расход</td>
+            <td>жильё</td>
+            <td>2 500$</td>
+            <td>12.09.2022</td>
+            <td></td>
+            <td class="text-end text-nowrap">
+                <button type="button" class="btn btn-link p-0 text-dark text-decoration-none me-3" data-bs-toggle="modal" data-bs-target="#deleteOperationModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+                <a href="/operations/edit" class="btn btn-link p-0 text-dark text-decoration-none">
+                    <i class="bi bi-pencil"></i>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<div class="modal fade" id="deleteOperationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center p-4">
+                <p class="fw-medium text-primary-emphasis mb-4">
+                    Вы действительно хотите удалить операцию?
+                </p>
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" class="btn btn-success">Да, удалить</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Не удалять</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

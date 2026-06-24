@@ -1,0 +1,61 @@
+<main class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+        <div class="login-form">
+            <div class="text-center mb-4">
+                <img src="/images/Logo.jpg" alt="Lumincoin Finance" class="img-fluid mb-3 logo-img">
+            </div>
+
+            <h1 class="text-center mb-4">Создайте аккаунт</h1>
+
+            <form id="signupForm" novalidate>
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input type="text" class="form-control" id="name" placeholder="Имя">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-person"></i>
+                    </span>
+                    <input type="text" class="form-control" id="lastName" placeholder="Фамилия">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-envelope-open"></i>
+                    </span>
+                    <input type="email" class="form-control" id="email" placeholder="Электронная почта">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" class="form-control" id="password" placeholder="Пароль">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="input-group has-validation mb-3">
+                    <span class="input-group-text bg-light text-secondary">
+                        <i class="bi bi-lock"></i>
+                    </span>
+                    <input type="password" class="form-control" id="passwordRepeat" placeholder="Подтверждение пароля">
+                    <div class="invalid-feedback"></div>
+                </div>
+
+                <div id="commonError" class="alert alert-danger d-none p-2"></div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">Войти</button>
+
+                <p class="text-center text-muted small mb-0">
+                    Уже есть аккаунт? <a href="/login" class="text-decoration-underline">Войдите в систему</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</main>

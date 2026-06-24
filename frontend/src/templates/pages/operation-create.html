@@ -1,0 +1,19 @@
+<h1 class="fw-bold mb-4 text-primary-emphasis">Создание дохода/расхода</h1>
+
+<form>
+    <select class="form-select category-input mb-3">
+        <option selected disabled>Тип...</option>
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+    </select>
+    <select class="form-select category-input mb-3">
+        <option selected disabled>Категория...</option>
+    </select>
+    <input type="number" class="form-control category-input mb-3" placeholder="Сумма в $...">
+    <input type="text" class="form-control category-input mb-3" placeholder="Дата...">
+    <input type="text" class="form-control category-input mb-4" placeholder="Комментарий...">
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Создать</button>
+        <a href="/operations" class="btn btn-danger">Отмена</a>
+    </div>
+</form>
