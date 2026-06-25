@@ -1,9 +1,15 @@
 import { AuthUtils } from './services/auth-utils.js';
 import { HttpUtils } from './services/http-utils.js';
 import { openNewRoute } from './utils/open-route.js';
+import { refreshBalance } from './utils/balance.js';
+import * as bootstrap from 'bootstrap';
 import { Login } from './components/login.js';
 import { Signup } from './components/signup.js';
 import { Main } from './components/main.js';
+import { CategoriesList } from './components/categories-list.js';
+import { CategoryEdit } from './components/category-edit.js';
+import { OperationsList } from './components/operations-list.js';
+import { OperationEdit } from './components/operation-edit.js';
 
 export class Router {
     constructor() {
@@ -14,15 +20,15 @@ export class Router {
             { route: '/login', title: 'Вход', template: '/templates/pages/login.html', useLayout: false, load: () => new Login() },
             { route: '/signup', title: 'Регистрация', template: '/templates/pages/signup.html', useLayout: false, load: () => new Signup() },
             { route: '/', title: 'Главная', template: '/templates/pages/main.html', useLayout: true, active: 'main', load: () => new Main() },
-            { route: '/operations', title: 'Доходы и расходы', template: '/templates/pages/operations.html', useLayout: true, active: 'operations' },
-            { route: '/operations/create', title: 'Создание дохода/расхода', template: '/templates/pages/operation-create.html', useLayout: true, active: 'operations' },
-            { route: '/operations/edit', title: 'Редактирование дохода/расхода', template: '/templates/pages/operation-edit.html', useLayout: true, active: 'operations' },
-            { route: '/income', title: 'Доходы', template: '/templates/pages/income.html', useLayout: true, active: 'income', expand: true },
-            { route: '/income/create', title: 'Создание категории доходов', template: '/templates/pages/income-create.html', useLayout: true, active: 'income', expand: true },
-            { route: '/income/edit', title: 'Редактирование категории доходов', template: '/templates/pages/income-edit.html', useLayout: true, active: 'income', expand: true },
-            { route: '/expenses', title: 'Расходы', template: '/templates/pages/expenses.html', useLayout: true, active: 'expenses', expand: true },
-            { route: '/expenses/create', title: 'Создание категории расходов', template: '/templates/pages/expenses-create.html', useLayout: true, active: 'expenses', expand: true },
-            { route: '/expenses/edit', title: 'Редактирование категории расходов', template: '/templates/pages/expenses-edit.html', useLayout: true, active: 'expenses', expand: true },
+            { route: '/operations', title: 'Доходы и расходы', template: '/templates/pages/operations.html', useLayout: true, active: 'operations', load: () => new OperationsList() },
+            { route: '/operations/create', title: 'Создание дохода/расхода', template: '/templates/pages/operation-create.html', useLayout: true, active: 'operations', load: () => new OperationEdit('create') },
+            { route: '/operations/edit', title: 'Редактирование дохода/расхода', template: '/templates/pages/operation-edit.html', useLayout: true, active: 'operations', load: () => new OperationEdit('edit') },
+            { route: '/income', title: 'Доходы', template: '/templates/pages/income.html', useLayout: true, active: 'income', expand: true, load: () => new CategoriesList('income') },
+            { route: '/income/create', title: 'Создание категории доходов', template: '/templates/pages/income-create.html', useLayout: true, active: 'income', expand: true, load: () => new CategoryEdit('income', 'create') },
+            { route: '/income/edit', title: 'Редактирование категории доходов', template: '/templates/pages/income-edit.html', useLayout: true, active: 'income', expand: true, load: () => new CategoryEdit('income', 'edit') },
+            { route: '/expenses', title: 'Расходы', template: '/templates/pages/expenses.html', useLayout: true, active: 'expenses', expand: true, load: () => new CategoriesList('expense') },
+            { route: '/expenses/create', title: 'Создание категории расходов', template: '/templates/pages/expenses-create.html', useLayout: true, active: 'expenses', expand: true, load: () => new CategoryEdit('expense', 'create') },
+            { route: '/expenses/edit', title: 'Редактирование категории расходов', template: '/templates/pages/expenses-edit.html', useLayout: true, active: 'expenses', expand: true, load: () => new CategoryEdit('expense', 'edit') },
         ];
     }
 
@@ -139,5 +145,32 @@ export class Router {
                 openNewRoute('/login');
             });
         }
+
+        refreshBalance();
+        this.initBalanceModal();
+    }
+
+    initBalanceModal() {
+        const modalElement = document.getElementById('editBalanceModal');
+        const balanceValue = document.getElementById('balanceValue');
+        const newBalanceInput = document.getElementById('newBalanceInput');
+        const saveButton = document.getElementById('saveBalanceBtn');
+        if (!modalElement || !newBalanceInput || !saveButton) {
+            return;
+        }
+
+        modalElement.addEventListener('show.bs.modal', () => {
+            newBalanceInput.value = balanceValue.innerText;
+        });
+
+        saveButton.addEventListener('click', async () => {
+            const result = await HttpUtils.request('/balance', 'PUT', true, {
+                newBalance: Number(newBalanceInput.value),
+            });
+            if (!result.error && result.response && result.response.balance !== undefined) {
+                balanceValue.innerText = result.response.balance;
+            }
+            bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+        });
     }
 }

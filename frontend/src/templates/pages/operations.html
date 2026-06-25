@@ -1,21 +1,23 @@
 <h1 class="fw-bold mb-4 text-primary-emphasis">Доходы и расходы</h1>
 
 <div class="d-flex gap-3 mb-4">
-    <a href="/operations/create" class="btn btn-success">Создать доход</a>
-    <a href="/operations/create" class="btn btn-danger">Создать расход</a>
+    <a href="/operations/create?type=income" class="btn btn-success">Создать доход</a>
+    <a href="/operations/create?type=expense" class="btn btn-danger">Создать расход</a>
 </div>
 
 <div class="filters d-flex flex-wrap align-items-center mb-4">
-    <button type="button" class="btn btn-secondary">Сегодня</button>
-    <button type="button" class="btn btn-outline-secondary">Неделя</button>
-    <button type="button" class="btn btn-outline-secondary">Месяц</button>
-    <button type="button" class="btn btn-outline-secondary">Год</button>
-    <button type="button" class="btn btn-outline-secondary">Все</button>
-    <button type="button" class="btn btn-outline-secondary">Интервал</button>
-    <span class="text-dark">с</span>
-    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
-    <span class="text-dark">по</span>
-    <a href="#" class="text-decoration-underline text-secondary">Дата</a>
+    <button type="button" class="btn btn-secondary filter-period" data-period="today">Сегодня</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="week">Неделя</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="month">Месяц</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="year">Год</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="all">Все</button>
+    <button type="button" class="btn btn-outline-secondary filter-period" data-period="interval">Интервал</button>
+    <div class="filter-interval d-none d-flex flex-wrap align-items-center gap-2">
+        <span class="text-dark">с</span>
+        <input type="date" class="form-control w-auto" id="dateFrom">
+        <span class="text-dark">по</span>
+        <input type="date" class="form-control w-auto" id="dateTo">
+    </div>
 </div>
 
 <div class="table-responsive">
@@ -31,40 +33,7 @@
             <th scope="col"></th>
         </tr>
     </thead>
-    <tbody>
-        <tr>
-            <td class="fw-bold">1</td>
-            <td class="text-success">доход</td>
-            <td>зарплата</td>
-            <td>500$</td>
-            <td>11.09.2022</td>
-            <td></td>
-            <td class="text-end text-nowrap">
-                <button type="button" class="btn btn-link p-0 text-dark text-decoration-none me-3" data-bs-toggle="modal" data-bs-target="#deleteOperationModal">
-                    <i class="bi bi-trash"></i>
-                </button>
-                <a href="/operations/edit" class="btn btn-link p-0 text-dark text-decoration-none">
-                    <i class="bi bi-pencil"></i>
-                </a>
-            </td>
-        </tr>
-        <tr>
-            <td class="fw-bold">2</td>
-            <td class="text-danger">расход</td>
-            <td>жильё</td>
-            <td>2 500$</td>
-            <td>12.09.2022</td>
-            <td></td>
-            <td class="text-end text-nowrap">
-                <button type="button" class="btn btn-link p-0 text-dark text-decoration-none me-3" data-bs-toggle="modal" data-bs-target="#deleteOperationModal">
-                    <i class="bi bi-trash"></i>
-                </button>
-                <a href="/operations/edit" class="btn btn-link p-0 text-dark text-decoration-none">
-                    <i class="bi bi-pencil"></i>
-                </a>
-            </td>
-        </tr>
-    </tbody>
+    <tbody id="operationsRows"></tbody>
 </table>
 </div>
 
@@ -76,7 +45,7 @@
                     Вы действительно хотите удалить операцию?
                 </p>
                 <div class="d-flex justify-content-center gap-3">
-                    <button type="button" class="btn btn-success">Да, удалить</button>
+                    <button type="button" class="btn btn-success" id="confirmDeleteOperation">Да, удалить</button>
                     <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Не удалять</button>
                 </div>
             </div>
