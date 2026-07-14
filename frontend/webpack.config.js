@@ -8,12 +8,18 @@ module.exports = (env, argv) => {
     const isProduction = argv.mode === 'production';
 
     return {
-        entry: './src/app.js',
+        entry: './src/app.ts',
         output: {
             path: path.resolve(__dirname, 'dist'),
             filename: '[name].[contenthash].js',
             publicPath: '/',
             clean: true,
+        },
+        resolve: {
+            extensions: ['.ts', '.js', '.json'],
+            extensionAlias: {
+                '.js': ['.ts', '.js'],
+            },
         },
         devServer: {
             static: false,
@@ -36,6 +42,11 @@ module.exports = (env, argv) => {
         ],
         module: {
             rules: [
+                {
+                    test: /\.ts$/,
+                    use: 'ts-loader',
+                    exclude: /node_modules/,
+                },
                 {
                     test: /\.css$/,
                     use: [

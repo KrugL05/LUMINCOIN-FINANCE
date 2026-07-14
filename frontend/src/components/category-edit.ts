@@ -1,16 +1,23 @@
 import { HttpUtils } from '../services/http-utils.js';
 import { openNewRoute } from '../utils/open-route.js';
+import type { Category, OperationType, EditMode } from '../types/index.js';
 
 export class CategoryEdit {
-    constructor(type, mode) {
+    private type: OperationType;
+    private mode: EditMode;
+    private apiPath: string;
+    private basePath: string;
+    private id: string | null;
+
+    private form = document.getElementById('categoryForm') as HTMLFormElement;
+    private nameInput = document.getElementById('categoryName') as HTMLInputElement;
+
+    constructor(type: OperationType, mode: EditMode) {
         this.type = type;
         this.mode = mode;
         this.apiPath = '/categories/' + type;
         this.basePath = type === 'income' ? '/income' : '/expenses';
         this.id = new URLSearchParams(window.location.search).get('id');
-
-        this.form = document.getElementById('categoryForm');
-        this.nameInput = document.getElementById('categoryName');
 
         this.form.addEventListener('submit', this.handleSubmit.bind(this));
 
@@ -19,13 +26,13 @@ export class CategoryEdit {
         }
     }
 
-    async loadCategory() {
+    async loadCategory(): Promise<void> {
         if (!this.id) {
             openNewRoute(this.basePath);
             return;
         }
 
-        const result = await HttpUtils.request(this.apiPath + '/' + this.id);
+        const result = await HttpUtils.request<Category>(this.apiPath + '/' + this.id);
         if (result.redirect) {
             openNewRoute(result.redirect);
             return;
@@ -38,7 +45,7 @@ export class CategoryEdit {
         this.nameInput.value = result.response.title;
     }
 
-    validate() {
+    validate(): boolean {
         if (!this.nameInput.value.trim()) {
             this.nameInput.classList.add('is-invalid');
             return false;
@@ -47,7 +54,7 @@ export class CategoryEdit {
         return true;
     }
 
-    async handleSubmit(event) {
+    async handleSubmit(event: Event): Promise<void> {
         event.preventDefault();
 
         if (!this.validate()) {

@@ -1,24 +1,29 @@
 import { HttpUtils } from '../services/http-utils.js';
 import { openNewRoute } from '../utils/open-route.js';
+import type { Operation, Category, Balance, OperationType, EditMode } from '../types/index.js';
 
 export class OperationEdit {
-    constructor(mode) {
+    private mode: EditMode;
+    private id: string | null;
+    private queryType: string | null;
+
+    private balance = 0;
+    private oldType: OperationType | null = null;
+    private oldAmount = 0;
+
+    private form = document.getElementById('operationForm') as HTMLFormElement;
+    private typeInput = document.getElementById('operationType') as HTMLSelectElement;
+    private categoryInput = document.getElementById('operationCategory') as HTMLSelectElement;
+    private amountInput = document.getElementById('operationAmount') as HTMLInputElement;
+    private dateInput = document.getElementById('operationDate') as HTMLInputElement;
+    private commentInput = document.getElementById('operationComment') as HTMLInputElement;
+    private errorBlock = document.getElementById('operationError') as HTMLElement;
+
+    constructor(mode: EditMode) {
         this.mode = mode;
         const params = new URLSearchParams(window.location.search);
         this.id = params.get('id');
         this.queryType = params.get('type');
-
-        this.balance = 0;
-        this.oldType = null;
-        this.oldAmount = 0;
-
-        this.form = document.getElementById('operationForm');
-        this.typeInput = document.getElementById('operationType');
-        this.categoryInput = document.getElementById('operationCategory');
-        this.amountInput = document.getElementById('operationAmount');
-        this.dateInput = document.getElementById('operationDate');
-        this.commentInput = document.getElementById('operationComment');
-        this.errorBlock = document.getElementById('operationError');
 
         this.typeInput.addEventListener('change', () => this.loadCategories());
         this.form.addEventListener('submit', this.handleSubmit.bind(this));
@@ -26,14 +31,14 @@ export class OperationEdit {
         this.init();
     }
 
-    async loadBalance() {
-        const result = await HttpUtils.request('/balance');
+    async loadBalance(): Promise<void> {
+        const result = await HttpUtils.request<Balance>('/balance');
         if (!result.error && result.response && result.response.balance !== undefined) {
             this.balance = Number(result.response.balance);
         }
     }
 
-    async init() {
+    async init(): Promise<void> {
         await this.loadBalance();
 
         if (this.mode === 'create') {
@@ -49,7 +54,7 @@ export class OperationEdit {
             return;
         }
 
-        const result = await HttpUtils.request('/operations/' + this.id);
+        const result = await HttpUtils.request<Operation>('/operations/' + this.id);
         if (result.redirect) {
             openNewRoute(result.redirect);
             return;
@@ -63,20 +68,20 @@ export class OperationEdit {
         this.oldType = operation.type;
         this.oldAmount = Number(operation.amount);
         this.typeInput.value = operation.type;
-        this.amountInput.value = operation.amount;
+        this.amountInput.value = String(operation.amount);
         this.dateInput.value = operation.date;
         this.commentInput.value = operation.comment || '';
 
         await this.loadCategories(operation.category);
     }
 
-    async loadCategories(selectedTitle) {
+    async loadCategories(selectedTitle?: string): Promise<void> {
         const type = this.typeInput.value;
         if (type !== 'income' && type !== 'expense') {
             return;
         }
 
-        const result = await HttpUtils.request('/categories/' + type);
+        const result = await HttpUtils.request<Category[]>('/categories/' + type);
         if (result.redirect) {
             openNewRoute(result.redirect);
             return;
@@ -88,8 +93,8 @@ export class OperationEdit {
         this.categoryInput.innerHTML = '<option value="" selected disabled>Категория...</option>';
         result.response.forEach((category) => {
             const option = document.createElement('option');
-            option.value = category.id;
-            option.innerText = category.title;
+            option.value = String(category.id);
+            option.innerText = category.title ?? '';
             if (selectedTitle && category.title === selectedTitle) {
                 option.selected = true;
             }
@@ -97,13 +102,13 @@ export class OperationEdit {
         });
     }
 
-    validate() {
+    validate(): boolean {
         let valid = true;
 
-        const fields = [
+        const fields: { input: HTMLElement; ok: boolean }[] = [
             { input: this.typeInput, ok: this.typeInput.value === 'income' || this.typeInput.value === 'expense' },
             { input: this.categoryInput, ok: !!this.categoryInput.value },
-            { input: this.amountInput, ok: this.amountInput.value && Number(this.amountInput.value) > 0 },
+            { input: this.amountInput, ok: !!this.amountInput.value && Number(this.amountInput.value) > 0 },
             { input: this.dateInput, ok: !!this.dateInput.value },
             { input: this.commentInput, ok: !!this.commentInput.value.trim() },
         ];
@@ -120,17 +125,17 @@ export class OperationEdit {
         return valid;
     }
 
-    showError(message) {
+    showError(message: string): void {
         this.errorBlock.innerText = message;
         this.errorBlock.classList.remove('d-none');
     }
 
-    clearError() {
+    clearError(): void {
         this.errorBlock.innerText = '';
         this.errorBlock.classList.add('d-none');
     }
 
-    async handleSubmit(event) {
+    async handleSubmit(event: Event): Promise<void> {
         event.preventDefault();
         this.clearError();
 

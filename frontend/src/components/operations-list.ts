@@ -3,23 +3,25 @@ import { HttpUtils } from '../services/http-utils.js';
 import { openNewRoute } from '../utils/open-route.js';
 import { refreshBalance } from '../utils/balance.js';
 import { OperationsFilter } from '../utils/operations-filter.js';
+import type { Operation } from '../types/index.js';
 
 export class OperationsList {
+    private operationToDelete: number | null = null;
+
+    private rows = document.getElementById('operationsRows') as HTMLElement;
+    private deleteModalElement = document.getElementById('deleteOperationModal') as HTMLElement;
+    private confirmDeleteButton = document.getElementById('confirmDeleteOperation') as HTMLElement;
+    private filter: OperationsFilter;
+
     constructor() {
-        this.operationToDelete = null;
-
-        this.rows = document.getElementById('operationsRows');
-        this.deleteModalElement = document.getElementById('deleteOperationModal');
-        this.confirmDeleteButton = document.getElementById('confirmDeleteOperation');
-
         this.confirmDeleteButton.addEventListener('click', this.deleteOperation.bind(this));
 
         this.filter = new OperationsFilter((params) => this.loadOperations(params));
         this.loadOperations(this.filter.getParams());
     }
 
-    async loadOperations(params) {
-        const result = await HttpUtils.request('/operations' + params);
+    async loadOperations(params: string): Promise<void> {
+        const result = await HttpUtils.request<Operation[]>('/operations' + params);
         if (result.redirect) {
             openNewRoute(result.redirect);
             return;
@@ -36,7 +38,7 @@ export class OperationsList {
         });
     }
 
-    createRow(operation, number) {
+    createRow(operation: Operation, number: number): HTMLTableRowElement {
         const row = document.createElement('tr');
         const isIncome = operation.type === 'income';
         row.innerHTML = `
@@ -54,16 +56,16 @@ export class OperationsList {
                     <i class="bi bi-pencil"></i>
                 </a>
             </td>`;
-        row.querySelector('.operation-category').innerText = operation.category || 'Без категории';
-        row.querySelector('.operation-comment').innerText = operation.comment || '';
-        row.querySelector('.operation-delete').addEventListener('click', () => {
+        (row.querySelector('.operation-category') as HTMLElement).innerText = operation.category || 'Без категории';
+        (row.querySelector('.operation-comment') as HTMLElement).innerText = operation.comment || '';
+        row.querySelector('.operation-delete')?.addEventListener('click', () => {
             this.operationToDelete = operation.id;
             bootstrap.Modal.getOrCreateInstance(this.deleteModalElement).show();
         });
         return row;
     }
 
-    formatDate(date) {
+    formatDate(date: string): string {
         if (!date) {
             return '';
         }
@@ -74,7 +76,7 @@ export class OperationsList {
         return `${parts[2]}.${parts[1]}.${parts[0]}`;
     }
 
-    async deleteOperation() {
+    async deleteOperation(): Promise<void> {
         if (!this.operationToDelete) {
             return;
         }

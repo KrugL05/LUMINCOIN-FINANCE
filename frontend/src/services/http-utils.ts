@@ -1,35 +1,43 @@
 import { config } from '../config/config.js';
 import { AuthUtils } from './auth-utils.js';
+import type { HttpResult } from '../types/index.js';
 
 export class HttpUtils {
-    static async request(url, method = 'GET', useAuth = true, body = null) {
-        const result = {
+    static async request<T = any>(
+        url: string,
+        method: string = 'GET',
+        useAuth: boolean = true,
+        body: unknown = null,
+    ): Promise<HttpResult<T>> {
+        const result: HttpResult<T> = {
             error: false,
             response: null,
             redirect: null,
         };
 
-        const params = {
-            method: method,
-            headers: {
-                'Content-Type': 'application/json',
-                Accept: 'application/json',
-            },
+        const headers: Record<string, string> = {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
         };
 
-        let token = null;
+        let token: string | null = null;
         if (useAuth) {
             token = AuthUtils.getAccessToken();
             if (token) {
-                params.headers['x-auth-token'] = token;
+                headers['x-auth-token'] = token;
             }
         }
+
+        const params: RequestInit = {
+            method: method,
+            headers: headers,
+        };
 
         if (body) {
             params.body = JSON.stringify(body);
         }
 
-        let response = null;
+        let response: Response;
         try {
             response = await fetch(config.api + url, params);
             result.response = await response.json();
@@ -47,7 +55,7 @@ export class HttpUtils {
                 } else {
                     const updated = await AuthUtils.updateRefreshToken();
                     if (updated) {
-                        return this.request(url, method, useAuth, body);
+                        return this.request<T>(url, method, useAuth, body);
                     }
                     result.redirect = '/login';
                 }
