@@ -10,8 +10,13 @@ import { CategoriesList } from './components/categories-list.js';
 import { CategoryEdit } from './components/category-edit.js';
 import { OperationsList } from './components/operations-list.js';
 import { OperationEdit } from './components/operation-edit.js';
+import type { Route, Balance } from './types/index.js';
 
 export class Router {
+    private contentElement: HTMLElement | null;
+    private layoutHtml: string | null;
+    private routes: Route[];
+
     constructor() {
         this.contentElement = document.getElementById('content');
         this.layoutHtml = null;
@@ -32,14 +37,14 @@ export class Router {
         ];
     }
 
-    init() {
+    init(): void {
         window.addEventListener('popstate', this.activateRoute.bind(this));
         document.addEventListener('click', this.handleClick.bind(this));
         this.activateRoute();
     }
 
-    handleClick(event) {
-        const link = event.target.closest('a');
+    handleClick(event: MouseEvent): void {
+        const link = (event.target as HTMLElement | null)?.closest('a');
         if (!link) {
             return;
         }
@@ -53,7 +58,7 @@ export class Router {
         openNewRoute(href);
     }
 
-    async activateRoute() {
+    async activateRoute(): Promise<void> {
         const path = window.location.pathname;
         const route = this.routes.find((r) => r.route === path);
         const token = AuthUtils.getAccessToken();
@@ -82,10 +87,15 @@ export class Router {
             if (!this.layoutHtml) {
                 this.layoutHtml = await fetch('/templates/layout.html').then((response) => response.text());
             }
-            this.contentElement.innerHTML = this.layoutHtml;
-            document.getElementById('content-layout').innerHTML = pageHtml;
+            if (this.contentElement) {
+                this.contentElement.innerHTML = this.layoutHtml ?? '';
+            }
+            const contentLayout = document.getElementById('content-layout');
+            if (contentLayout) {
+                contentLayout.innerHTML = pageHtml;
+            }
             this.initLayout(route);
-        } else {
+        } else if (this.contentElement) {
             this.contentElement.innerHTML = pageHtml;
         }
 
@@ -94,17 +104,17 @@ export class Router {
         }
     }
 
-    clearOverlays() {
+    clearOverlays(): void {
         document.querySelectorAll('.offcanvas-backdrop, .modal-backdrop').forEach((el) => el.remove());
         document.body.classList.remove('modal-open');
         document.body.style.removeProperty('overflow');
         document.body.style.removeProperty('padding-right');
     }
 
-    initLayout(route) {
+    initLayout(route: Route): void {
         document.querySelectorAll('.sidebar-nav .nav-link').forEach((link) => link.classList.remove('active'));
 
-        const selectors = {
+        const selectors: Record<string, string> = {
             main: 'a[href="/"]',
             operations: 'a[href="/operations"]',
             income: 'a[href="/income"]',
@@ -150,25 +160,25 @@ export class Router {
         this.initBalanceModal();
     }
 
-    initBalanceModal() {
+    initBalanceModal(): void {
         const modalElement = document.getElementById('editBalanceModal');
         const balanceValue = document.getElementById('balanceValue');
-        const newBalanceInput = document.getElementById('newBalanceInput');
+        const newBalanceInput = document.getElementById('newBalanceInput') as HTMLInputElement | null;
         const saveButton = document.getElementById('saveBalanceBtn');
         if (!modalElement || !newBalanceInput || !saveButton) {
             return;
         }
 
         modalElement.addEventListener('show.bs.modal', () => {
-            newBalanceInput.value = balanceValue.innerText;
+            newBalanceInput.value = balanceValue ? balanceValue.innerText : '';
         });
 
         saveButton.addEventListener('click', async () => {
-            const result = await HttpUtils.request('/balance', 'PUT', true, {
+            const result = await HttpUtils.request<Balance>('/balance', 'PUT', true, {
                 newBalance: Number(newBalanceInput.value),
             });
-            if (!result.error && result.response && result.response.balance !== undefined) {
-                balanceValue.innerText = result.response.balance;
+            if (!result.error && result.response && result.response.balance !== undefined && balanceValue) {
+                balanceValue.innerText = String(result.response.balance);
             }
             bootstrap.Modal.getOrCreateInstance(modalElement).hide();
         });

@@ -1,34 +1,35 @@
 import { AuthUtils } from '../services/auth-utils.js';
 import { HttpUtils } from '../services/http-utils.js';
 import { openNewRoute } from '../utils/open-route.js';
+import type { AuthResponse, UserInfo } from '../types/index.js';
 
 export class Login {
-    constructor() {
-        this.emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        this.form = document.getElementById('loginForm');
-        this.emailInput = document.getElementById('email');
-        this.passwordInput = document.getElementById('password');
-        this.rememberInput = document.getElementById('remember');
-        this.commonError = document.getElementById('commonError');
+    private emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    private form = document.getElementById('loginForm') as HTMLFormElement;
+    private emailInput = document.getElementById('email') as HTMLInputElement;
+    private passwordInput = document.getElementById('password') as HTMLInputElement;
+    private rememberInput = document.getElementById('remember') as HTMLInputElement;
+    private commonError = document.getElementById('commonError') as HTMLElement;
 
+    constructor() {
         this.form.addEventListener('submit', this.handleSubmit.bind(this));
     }
 
-    setFieldError(input, message) {
+    setFieldError(input: HTMLElement, message: string): void {
         input.classList.add('is-invalid');
-        const feedback = input.parentElement.querySelector('.invalid-feedback');
+        const feedback = input.parentElement?.querySelector('.invalid-feedback') as HTMLElement | null;
         if (feedback) {
             feedback.innerText = message;
         }
     }
 
-    clearErrors() {
+    clearErrors(): void {
         [this.emailInput, this.passwordInput].forEach((input) => input.classList.remove('is-invalid'));
         this.commonError.classList.add('d-none');
         this.commonError.innerText = '';
     }
 
-    validate() {
+    validate(): boolean {
         let valid = true;
 
         if (!this.emailInput.value || this.emailInput.value.length < 6 || !this.emailRegex.test(this.emailInput.value)) {
@@ -44,7 +45,7 @@ export class Login {
         return valid;
     }
 
-    async handleSubmit(event) {
+    async handleSubmit(event: Event): Promise<void> {
         event.preventDefault();
         this.clearErrors();
 
@@ -52,7 +53,7 @@ export class Login {
             return;
         }
 
-        const result = await HttpUtils.request('/login', 'POST', false, {
+        const result = await HttpUtils.request<AuthResponse>('/login', 'POST', false, {
             email: this.emailInput.value,
             password: this.passwordInput.value,
             rememberMe: this.rememberInput.checked,
@@ -62,7 +63,7 @@ export class Login {
 
         if (!result.error && response && response.tokens) {
             AuthUtils.setTokens(response.tokens.accessToken, response.tokens.refreshToken);
-            AuthUtils.setUserInfo(response.user);
+            AuthUtils.setUserInfo(response.user as UserInfo);
             openNewRoute('/');
             return;
         }

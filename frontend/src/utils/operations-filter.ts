@@ -1,9 +1,19 @@
+import type { FilterPeriod } from '../types/index.js';
+
 export class OperationsFilter {
-    constructor(onChange) {
+    private onChange: (params: string) => void;
+    private period: FilterPeriod = 'today';
+    private dateFrom = '';
+    private dateTo = '';
+
+    private container: HTMLElement | null;
+    private buttons: HTMLElement[] = [];
+    private intervalBlock: HTMLElement | null = null;
+    private dateFromInput: HTMLInputElement | null = null;
+    private dateToInput: HTMLInputElement | null = null;
+
+    constructor(onChange: (params: string) => void) {
         this.onChange = onChange;
-        this.period = 'today';
-        this.dateFrom = '';
-        this.dateTo = '';
 
         this.container = document.querySelector('.filters');
         if (!this.container) {
@@ -27,7 +37,7 @@ export class OperationsFilter {
         }
     }
 
-    selectPeriod(button) {
+    selectPeriod(button: HTMLElement): void {
         this.buttons.forEach((item) => {
             item.classList.remove('btn-secondary');
             item.classList.add('btn-outline-secondary');
@@ -35,7 +45,7 @@ export class OperationsFilter {
         button.classList.remove('btn-outline-secondary');
         button.classList.add('btn-secondary');
 
-        this.period = button.dataset.period;
+        this.period = (button.dataset.period as FilterPeriod) || 'today';
 
         if (this.intervalBlock) {
             this.intervalBlock.classList.toggle('d-none', this.period !== 'interval');
@@ -49,7 +59,7 @@ export class OperationsFilter {
         this.notify();
     }
 
-    handleDateChange() {
+    handleDateChange(): void {
         this.dateFrom = this.dateFromInput ? this.dateFromInput.value : '';
         this.dateTo = this.dateToInput ? this.dateToInput.value : '';
 
@@ -60,13 +70,13 @@ export class OperationsFilter {
         this.notify();
     }
 
-    notify() {
+    notify(): void {
         if (this.onChange) {
             this.onChange(this.getParams());
         }
     }
 
-    getParams() {
+    getParams(): string {
         let query = '?period=' + this.period;
         if (this.period === 'interval' && this.dateFrom && this.dateTo) {
             query += '&dateFrom=' + this.dateFrom + '&dateTo=' + this.dateTo;

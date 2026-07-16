@@ -1,26 +1,31 @@
 import * as bootstrap from 'bootstrap';
 import { HttpUtils } from '../services/http-utils.js';
 import { openNewRoute } from '../utils/open-route.js';
+import type { Category, OperationType } from '../types/index.js';
 
 export class CategoriesList {
-    constructor(type) {
+    private type: OperationType;
+    private apiPath: string;
+    private basePath: string;
+    private categoryToDelete: number | null = null;
+
+    private container = document.getElementById('categoriesContainer') as HTMLElement;
+    private addCard = this.container.querySelector('.category-card-add');
+    private deleteModalElement = document.getElementById('deleteCategoryModal') as HTMLElement;
+    private confirmDeleteButton = document.getElementById('confirmDeleteCategory') as HTMLElement;
+
+    constructor(type: OperationType) {
         this.type = type;
         this.apiPath = '/categories/' + type;
         this.basePath = type === 'income' ? '/income' : '/expenses';
-        this.categoryToDelete = null;
-
-        this.container = document.getElementById('categoriesContainer');
-        this.addCard = this.container.querySelector('.category-card-add');
-        this.deleteModalElement = document.getElementById('deleteCategoryModal');
-        this.confirmDeleteButton = document.getElementById('confirmDeleteCategory');
 
         this.confirmDeleteButton.addEventListener('click', this.deleteCategory.bind(this));
 
         this.loadCategories();
     }
 
-    async loadCategories() {
-        const result = await HttpUtils.request(this.apiPath);
+    async loadCategories(): Promise<void> {
+        const result = await HttpUtils.request<Category[]>(this.apiPath);
         if (result.redirect) {
             openNewRoute(result.redirect);
             return;
@@ -36,7 +41,7 @@ export class CategoriesList {
         });
     }
 
-    createCard(category) {
+    createCard(category: Category): HTMLElement {
         const card = document.createElement('div');
         card.className = 'category-card card';
         card.innerHTML = `
@@ -47,15 +52,15 @@ export class CategoriesList {
                     <button type="button" class="btn btn-danger">Удалить</button>
                 </div>
             </div>`;
-        card.querySelector('h2').innerText = category.title;
-        card.querySelector('.btn-danger').addEventListener('click', () => {
+        (card.querySelector('h2') as HTMLElement).innerText = category.title ?? '';
+        card.querySelector('.btn-danger')?.addEventListener('click', () => {
             this.categoryToDelete = category.id;
             bootstrap.Modal.getOrCreateInstance(this.deleteModalElement).show();
         });
         return card;
     }
 
-    async deleteCategory() {
+    async deleteCategory(): Promise<void> {
         if (!this.categoryToDelete) {
             return;
         }
